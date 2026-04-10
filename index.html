@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>新标签页</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div id="bg-overlay"></div>
+    <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+
+    <main class="container">
+        <div class="logo">
+            <span class="c-blue">S</span><span class="c-red">i</span><span class="c-yellow">m</span><span class="c-blue">p</span><span class="c-green">l</span><span class="c-red">e</span>
+        </div>
+
+        <form
+            id="search-form"
+            action="https://www.google.com/search"
+            method="get"
+        >
+            <div class="search-box">
+                <div class="search-icon">
+                    <img src="assets/search.svg" alt="" aria-hidden="true" />
+                </div>
+                <input
+                    type="text"
+                    name="q"
+                    placeholder="搜索..."
+                    autocomplete="off"
+                    autofocus
+                />
+            </div>
+        </form>
+
+        <section class="links-section" aria-label="快捷链接">
+            <div id="links-container" class="links-grid">
+                <button id="add-link-btn" class="item-card" type="button">
+                    <div class="item">
+                        <div class="icon-wrapper">
+                            <img class="add-link-icon" src="assets/add.svg" alt="" />
+                        </div>
+                        <span class="item-label">添加快捷方式</span>
+                    </div>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <button
+        id="toggle-settings-btn"
+        class="settings-fab"
+        type="button"
+        aria-label="打开设置"
+        aria-expanded="false"
+        aria-controls="settings-panel"
+    >
+        <img src="assets/settings.svg" alt="" />
+    </button>
+
+    <aside id="settings-panel" class="settings-panel" aria-label="设置面板" aria-hidden="true">
+        <div class="settings-header">
+            <h2 class="settings-title">设置</h2>
+            <button id="close-settings-btn" class="close-settings-btn" type="button" aria-label="关闭设置">
+                关闭
+            </button>
+        </div>
+
+        <div class="settings-group">
+            <div class="settings-label">背景图片</div>
+            <div class="settings-actions">
+                <label for="bg-upload-input" class="primary-btn">选择图片</label>
+                <input id="bg-upload-input" type="file" accept="image/*" hidden />
+                <button id="clear-bg-btn" class="primary-btn clear-btn" type="button">清除背景图</button>
+            </div>
+        </div>
+
+        <div class="settings-group">
+            <label class="settings-switch" for="show-links-toggle">
+                <span class="settings-label-text">显示链接区域</span>
+                <input id="show-links-toggle" type="checkbox" />
+                <span class="settings-switch-ui"></span>
+            </label>
+        </div>
+    </aside>
+
+    <div id="link-modal" class="modal" aria-hidden="true">
+        <div class="modal-backdrop"></div>
+        <div class="modal-surface" role="dialog" aria-labelledby="modal-title">
+            <h3 id="modal-title" class="modal-title">添加快捷方式</h3>
+            <div class="input-group">
+                <label for="link-name-input">名称</label>
+                <input type="text" id="link-name-input" autocomplete="off" />
+            </div>
+            <div class="input-group">
+                <label for="link-url-input">网址</label>
+                <input type="text" id="link-url-input" autocomplete="off" />
+            </div>
+            <div class="modal-actions">
+                <button id="modal-cancel-btn" class="secondary-btn" type="button">取消</button>
+                <button id="modal-save-btn" class="primary-btn" type="button">完成</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="slogan">Stay Simple.</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
