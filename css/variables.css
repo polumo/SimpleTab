@@ -1,0 +1,23 @@
+:root {
+    --bg-color: #ffffff;
+    --text-primary: #202124;
+    --text-sec: #5f6368;
+    --icon-bg: #f1f3f4;
+    --icon-hover-bg: #e8eaed;
+    --card-hover: #f1f3f4;
+    --menu-bg: #ffffff;
+    --menu-border: rgba(0,0,0,0.15);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-color: #202124;
+        --text-primary: #ffffff;
+        --text-sec: #9aa0a6;
+        --icon-bg: #292a2d;
+        --icon-hover-bg: #3c4043;
+        --card-hover: #3c4043;
+        --menu-bg: #28292c;
+        --menu-border: rgba(255,255,255,0.1);
+    }
+}

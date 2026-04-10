@@ -1,0 +1,153 @@
+.settings-fab {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+    z-index: 10;
+}
+
+.settings-fab:hover {
+    background: var(--card-hover);
+}
+
+.settings-fab img {
+    width: 20px;
+    height: 20px;
+    filter: invert(0.5);
+}
+
+.drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 15;
+}
+
+.settings-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 360px;
+    height: 100vh;
+    padding: 24px;
+    box-sizing: border-box;
+    background: var(--menu-bg);
+    color: var(--text-primary);
+    transform: translateX(100%);
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 20;
+    box-shadow: -2px 0 8px rgba(0,0,0,0.1);
+}
+
+.settings-panel.is-open {
+    transform: translateX(0);
+}
+
+.settings-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+}
+
+.settings-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: normal;
+}
+
+.close-settings-btn, .secondary-btn {
+    background: var(--icon-bg);
+    color: var(--text-primary);
+    border: none;
+    border-radius: 16px;
+    padding: 6px 12px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.close-settings-btn:hover, .secondary-btn:hover {
+    background: var(--icon-hover-bg);
+}
+
+.settings-group {
+    margin-bottom: 24px;
+}
+
+.settings-label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.settings-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.settings-actions .primary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    margin: 0;
+}
+
+.primary-btn.clear-btn {
+    background: #ea4335;
+}
+
+.primary-btn.clear-btn:hover {
+    background: #d93025;
+}
+
+.settings-switch {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+
+.settings-switch input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.settings-switch-ui {
+    width: 36px;
+    height: 20px;
+    border-radius: 10px;
+    background: #bdc1c6;
+    position: relative;
+    transition: background 0.2s;
+}
+
+.settings-switch-ui::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 16px;
+    height: 16px;
+    background: white;
+    border-radius: 50%;
+    transition: transform 0.2s;
+}
+
+.settings-switch input:checked + .settings-switch-ui {
+    background: #1a73e8;
+}
+
+.settings-switch input:checked + .settings-switch-ui::after {
+    transform: translateX(16px);
+}

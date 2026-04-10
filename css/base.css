@@ -1,0 +1,75 @@
+@font-face {
+    font-family: 'Pacifico';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/Pacifico.ttf') format('truetype');
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    background-color: var(--bg-color);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    font-family: Arial, sans-serif;
+}
+
+#bg-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+}
+
+.container {
+    text-align: center;
+    width: 100%;
+    max-width: 584px;
+    margin-top: 130px;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.logo {
+    font-family: 'Pacifico', cursive;
+    font-size: 88px;
+    font-weight: normal;
+    letter-spacing: 4px;
+    margin-bottom: 26px;
+    user-select: none;
+}
+
+.slogan {
+    position: fixed;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: "Segoe UI", Roboto, "Microsoft YaHei", sans-serif;
+    font-size: 12px;
+    color: var(--text-sec);
+    letter-spacing: 4px;
+    user-select: none;
+    text-transform: uppercase;
+    z-index: 5;
+}
+
+.c-blue { color: #4285f4; }
+.c-red { color: #ea4335; }
+.c-yellow { color: #fbbc05; }
+.c-green { color: #34a853; }
+
+body[style*="background-image"] .logo,
+body[style*="background-image"] .slogan {
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+body[style*="background-image"] .slogan {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+[hidden] {
+    display: none !important;
+}

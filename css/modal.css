@@ -1,0 +1,103 @@
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+
+.modal.is-open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.modal-surface {
+    position: relative;
+    width: 100%;
+    max-width: 448px;
+    background: var(--menu-bg);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    padding: 24px;
+    box-sizing: border-box;
+    transform: scale(0.95);
+    transition: transform 0.2s ease;
+}
+
+.modal.is-open .modal-surface {
+    transform: scale(1);
+}
+
+.modal-title {
+    margin: 0 0 20px 0;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 13px;
+    color: var(--text-sec);
+    margin-bottom: 8px;
+}
+
+.input-group input {
+    width: 100%;
+    height: 36px;
+    padding: 0 12px;
+    box-sizing: border-box;
+    border: 1px solid var(--menu-border);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--text-primary);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.input-group input:focus {
+    border-color: #4285f4;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.primary-btn {
+    background: #1a73e8;
+    color: white;
+    border: none;
+    border-radius: 18px;
+    padding: 8px 24px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.primary-btn:hover {
+    background: #1557b0;
+}
+
+.modal-actions .secondary-btn {
+    border-radius: 18px;
+    padding: 8px 24px;
+}
